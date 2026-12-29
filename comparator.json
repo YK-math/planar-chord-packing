@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarPacking.exists_smooth_separated_solutions",
+    "PlanarPacking.exists_open_separated",
+    "PlanarPacking.smooth_of_chordMeasure_eq",
+    "PlanarPacking.SeparatedSolutions.lpChordMeasure_eq",
+    "PlanarPacking.SeparatedSolutions.recovery",
+    "PlanarPacking.SeparatedSolutions.expected_error"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

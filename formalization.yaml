@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exponentially many separated planar convex bodies with the same chord measure at large exponents"
+  description: >-
+    For every real p and all large real q, one even measure on the circle with positive real-analytic density is the
+    planar L_p chord measure of at least exp(c sqrt q) origin-symmetric smooth convex bodies whose shapes are at mutual
+    distance of order 1/q after rescaling, rotations and reflections. The same count and separation hold for all even
+    measures in a weakly open set. Consequences for the recovery of a body from its chord measure are included.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.AP]
+  msc2020: ["52A22", "52A10", "52A38", "35J96"]
+
+sources:
+  - title: >-
+      Exponentially many separated planar convex bodies with the same chord measure at large exponents
+    authors:
+      - "Yoshitsugu Kojima"
+    type: paper
+    relationship: formalizes
+    note: >-
+      Manuscript accompanying this repository, not yet posted. Its numbered theorems are proved here. The remarks on
+      earlier work and on the relation with the variation of chord integrals are not formalized.
+    author_endorsement: endorsed
+  - title: >-
+      Chord measures in integral geometry and their Minkowski problems
+    authors:
+      - "Erwin Lutwak"
+      - "Dongmeng Xi"
+      - "Deane Yang"
+      - "Gaoyong Zhang"
+    id: "arXiv:2502.08082"
+    type: paper
+    location: "https://arxiv.org/abs/2502.08082v1"
+    relationship: background
+    note: >-
+      Source of the chord measures, of their normalisation and of the question of uniqueness. The measures are defined
+      here by their integral formula; that they are the first variation of chord integrals is not formalized.
+    author_endorsement: not-contacted
+  - title: >-
+      Nonuniqueness for chord and higher-dimensional intersection measures
+    authors:
+      - "E. Badalov"
+    id: "doi:10.6084/m9.figshare.35232295"
+    type: paper
+    location: "https://doi.org/10.6084/m9.figshare.35232295"
+    relationship: background
+    note: >-
+      Earlier proof that uniqueness fails in the plane for p = 1 and all q above about 5.881, by two congruent
+      rectangles. It is not used and not formalized here.
+    author_endorsement: not-contacted
+  - title: >-
+      Angular concavity and the range of supercritical Minkowski problems
+    authors:
+      - "Kezhuo Yang"
+      - "Xiaobin Ma"
+    id: "hexagon:2612.09466v1"
+    type: paper
+    location: "https://hexagonmath.org/abs/2612.09466v1"
+    relationship: background
+    note: >-
+      Earlier and different construction of several symmetric solutions for a positive smooth even density, for all chord
+      exponents above n + 1 and small p >= 0; three solutions in the plane, counted in fixed coordinates. It is not used
+      and not formalized here.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Proved without further hypotheses: the six theorems listed below. The numbers of solutions are lower bounds. The
+    threshold for q and the constants are not computed. The bodies for the analytic density are shown to be smooth, not
+    analytic. Only dimension two is treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Check and revision of an AI-generated informal proof; Lean definitions, statements, and proofs;
+        literature check; preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems and the informal proof from which this work started were also generated with AI systems at the
+    request of the maintainer. The Lean code and this documentation were produced primarily by an AI system.
+    No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Measures on the unit circle are written as measures on the plane that are carried by the circle. The Gauss map has the
+    value 0 at boundary points with more than one outer unit normal, a null set for the measures in question. Inner and outer
+    radii refer to discs with centre at the origin. The distance of two shapes is an infimum over all linear isometries.
+    Weak convergence is that of Mathlib's FiniteMeasure on the plane. The recovery statements assume measurability of the
+    success events or of the errors.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the manuscript. No human expert has reviewed the work,
+    and it has not been peer reviewed.
+
+alignment:
+  namespace: PlanarPacking
+  statements:
+    - source: "Theorem 1.1: exponentially many separated smooth solutions for one positive real-analytic density"
+      lean: PlanarPacking.exists_smooth_separated_solutions
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2: the same count and separation for all even measures in a weakly open set"
+      lean: PlanarPacking.exists_open_separated
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3: smoothness and positive curvature for smooth positive densities, q > 3"
+      lean: PlanarPacking.smooth_of_chordMeasure_eq
+      module: Solution
+      status: proved
+    - source: "Equation (1.2): relation to the usual normalisation, for the bodies of a separated family"
+      lean: PlanarPacking.SeparatedSolutions.lpChordMeasure_eq
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4(1): probability of success for a list of candidates"
+      lean: PlanarPacking.SeparatedSolutions.recovery
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4(2): expected error of a single estimate"
+      lean: PlanarPacking.SeparatedSolutions.expected_error
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
