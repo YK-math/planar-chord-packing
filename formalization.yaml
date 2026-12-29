@@ -85,14 +85,18 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Theorems and a first informal proof
+    - method: agent
       models: ["Claude Opus 5.6"]
       framework: "Claude Code"
       tool_setup: >-
         Check and revision of an AI-generated informal proof; Lean definitions, statements, and proofs;
         literature check; preparation of the Challenge, Solution, and metadata files
   notes: >-
-    The theorems and the informal proof from which this work started were also generated with AI systems at the
-    request of the maintainer. The Lean code and this documentation were produced primarily by an AI system.
+    The theorems and the informal proof from which this work started were generated with GPT-6.3 Astra at the
+    request of the maintainer. The Lean code and this documentation were produced primarily by Claude Opus 5.6.
     No human expert has checked them.
 
 fidelity:

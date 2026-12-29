@@ -121,10 +121,10 @@ compares `Solution.lean` with `Challenge.lean` and rechecks the proofs with the 
 Author and maintainer: Yoshitsugu Kojima
 ([ORCID 0009-0001-7629-4055](https://orcid.org/0009-0001-7629-4055)).
 
-The theorems and a first informal proof were generated with AI systems at the request of the author. Claude Opus 5.6
-(Anthropic) reworked the argument, wrote the Lean statements and proofs, and prepared this repository. In particular the proof
-of persistence and the choice of the density differ from the informal proof. No human expert has reviewed the work, and it has
-not been peer reviewed.
+The theorems and a first informal proof were generated with the AI system GPT-6.3 Astra at the request of the author.
+Claude Opus 5.6 (Anthropic) reworked the argument, wrote the Lean statements and proofs, and prepared this repository. In
+particular the proof of persistence and the choice of the density differ from the informal proof. No human expert has reviewed
+the work, and it has not been peer reviewed.
 
 ## Licence
 
